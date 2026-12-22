@@ -1804,6 +1804,7 @@ source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "pandas" },
+    { name = "protobuf" },
     { name = "rank-bm25" },
     { name = "requests" },
     { name = "sentence-transformers" },
@@ -1816,6 +1817,7 @@ dependencies = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "pandas", specifier = ">=3.1.2" },
+    { name = "protobuf", specifier = ">=7.37.1" },
     { name = "rank-bm25", specifier = ">=0.2.2" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
