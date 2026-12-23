@@ -1,10 +1,10 @@
 [project]
 name = "sec-retriever"
 version = "0.1.0"
-description = "Add your description here"
+description = "Deep learning for passage retrieval on SEC 10-K filings: BiLSTM and MiniLM dual encoders vs BM25 and GloVe"
 readme = "README.md"
 authors = [
-    { name = "Your Name", email = "you@example.com" }
+    { name = "Julie Lunn", email = "juliehlunn@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [

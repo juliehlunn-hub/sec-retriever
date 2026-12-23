@@ -41,6 +41,8 @@ uv run streamlit run label_app.py
 uv run python src/build_human_test.py
 uv run python src/evaluate.py models/lstm-2700 models/minilm-2700
 uv run python src/analysis.py models/lstm-2700
+uv run python src/significance.py
+uv run python src/size_sweep.py
 uv run streamlit run app.py
 ```
 Trained models are not included in the repository because of their size. Run the two training scripts to recreate them.
