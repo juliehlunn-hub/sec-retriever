@@ -20,6 +20,13 @@ Final project for Deep Learning & AI (Columbia). The project compares five ways 
 
 All metrics (R@1, R@5, R@10, MRR) for both test sets, figures and the error analysis are in `results/`.
 
+## Quick start (with my trained models)
+1. Download `models.zip` from the [v1.0 release](https://github.com/juliehlunn-hub/sec-retriever/releases/tag/v1.0) and unzip it into the project folder, so you get `models/lstm-2700` and `models/minilm-2700`.
+2. Run:
+   uv sync
+   uv run streamlit run app.py
+The evaluation can also be reproduced without retraining: `uv run python src/evaluate.py models/lstm-2700 models/minilm-2700`
+
 ## How to run
 Requires Python 3.12+ and uv. Run from the project folder:
 ```
