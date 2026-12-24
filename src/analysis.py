@@ -28,7 +28,8 @@ for ax, test in zip(axes[0], available):
     err = [[res[m]["MRR"] - res[m]["MRR_95CI"][0] for m in names],
            [res[m]["MRR_95CI"][1] - res[m]["MRR"] for m in names]]
     ax.bar(names, mrr, yerr=err, capsize=4, color=colors[:len(names)])
-    ax.set_title(f"{test} test set (n={len(res[names[0]]['ranks'])})")
+    label = "synthetic test set" if test == "synthetic" else "60-question test set (LLM-labeled)"
+    ax.set_title(f"{label} (n={len(res[names[0]]['ranks'])})")
     ax.set_ylabel("MRR (higher is better)")
     ax.set_ylim(0, 1)
     ax.tick_params(axis="x", rotation=25)

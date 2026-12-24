@@ -21,11 +21,14 @@ Final project for Deep Learning & AI (Columbia). The project compares five ways 
 All metrics (R@1, R@5, R@10, MRR) for both test sets, figures and the error analysis are in `results/`.
 
 ## Quick start (with my trained models)
-1. Download `models.zip` from the [v1.0 release](https://github.com/juliehlunn-hub/sec-retriever/releases/tag/v1.0) and unzip it into the project folder, so you get `models/lstm-2700` and `models/minilm-2700`.
+1. Download `models.zip` from the [v1.0 release](https://github.com/juliehlunn-hub/sec-retriever/releases/tag/v1.0) and unzip it into the project folder, so you get `models/lstm-2700` and `models/minilm-2700`. (The zip was made on Windows. On macOS/Linux, `unzip models.zip` works but prints a harmless warning about backslashes.)
 2. Run:
+   ```
    uv sync
    uv run streamlit run app.py
-The evaluation can also be reproduced without retraining: `uv run python src/evaluate.py models/lstm-2700 models/minilm-2700`
+   ```
+
+The evaluation can also be reproduced without retraining: `uv run python src/evaluate.py models/lstm-2700 models/minilm-2700`. On a different operating system, BM25 may break ties between equal scores in a different order, which can change a few BM25 ranks and the third decimal of some BM25 metrics. All other numbers reproduce exactly.
 
 ## How to run
 Requires Python 3.12+ and uv. Run from the project folder:
@@ -45,7 +48,12 @@ uv run python src/significance.py
 uv run python src/size_sweep.py
 uv run streamlit run app.py
 ```
-Trained models are not included in the repository because of their size. Run the two training scripts to recreate them.
+Trained models are not included in the repository because of their size. Download them from the release (see Quick start) or run the two training scripts to recreate them.
+
+Notes:
+- `src/download_10k.py` sends a contact e-mail in its User-Agent, as SEC EDGAR requires. Replace it with your own before downloading.
+- The labeling step (`label_app.py`) is interactive. The finished labels are already in `data/labels.json`, so it can be skipped.
+- `src/analysis.py` rewrites `results/errors_*.csv`. The `my_category` column in `results/errors_human.csv` was filled in by hand, so back it up before re-running.
 
 ## Use of AI tools
 This project was developed with the assistance of a coding agent (Claude), in line with the course guidelines.

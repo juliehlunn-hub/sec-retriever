@@ -118,7 +118,8 @@ with results_tab:
         f = Path(f"results/{test}.json")
         if f.exists():
             res = json.load(open(f, encoding="utf-8"))
-            st.subheader(f"{test.capitalize()} test set (held-out companies)")
+            label = "Synthetic test set" if test == "synthetic" else "60-question test set (LLM-labeled)"
+            st.subheader(f"{label} (held-out companies)")
             st.table({name: {k: round(v, 3) for k, v in r.items() if k in ["R@1", "R@5", "R@10", "MRR"]}
                       for name, r in res.items()})
     for img in ["main_results.png", "size_sweep.png", "lstm_training.png"]:
